@@ -233,7 +233,7 @@ The clauses express the facts of Sections~\ref{basic}--\ref{count}: the four sig
 Suppose that live six-cups strictly to the right of $H$ have at least four different second points. Then no live four-cup $Y,a,b,c$ strictly to the left of $H$ satisfies $D(a,b)\ge3$ and $D(b,c)\ge2$.
 \end{lemma}
 \begin{proof}
-For a second point $A$ let $p_A$ be a start with first edge $p_AA$. Then $Y,H,p_A,A$ and $c,H,p_A,A$ are caps by nonextension. Let $X,x_1,\dots,x_4$ be a five-cup of live points on the right. No six-cup crosses $H$, so $b,X,x_1,\dots,x_4$ is not a cup and $[b,X,x_1]$ is negative. It follows that $[a,b,X]$ is positive, since otherwise a four-cap ending in $ab$ continues to $X$ and $x_1$.
+For a second point $A$ let $p_A$ be a start with first edge $p_AA$. Then $Y,H,p_A,A$ and $c,H,p_A,A$ are caps by nonextension. Let $X,x_1,\dots,x_4$ be a five-cup of live points on the right. No six-cup crosses $H$, since its two endpoints and $H$ would have a negative sign, against the chord condition. So $b,X,x_1,\dots,x_4$ is not a cup and $[b,X,x_1]$ is negative. It follows that $[a,b,X]$ is positive, since otherwise a four-cap ending in $ab$ continues to $X$ and $x_1$.
 
 No second point $A$ starts a six-cup of live points on the right. Otherwise let $X$ be its next point. Then $[p_A,A,X]$ is negative, and the five-cap $Y,H,p_A,A,X$ has the endpoints of the four-cup $Y,a,b,X$.
 
@@ -245,7 +245,7 @@ The program \texttt{generate.cpp} writes the $153$ formulas. CaDiCaL~3.1.1 \cite
 
 The weak point of such a proof is not the solver but the claim that every clause is true for every configuration. This was tested in three ways.
 \begin{enumerate}
-\item \emph{Independent encodings.} An AI system that did not see \texttt{generate.cpp} wrote a second program from the text of the proof. All $153$ configurations are impossible in its encoding too, with replayed certificates. That program is in the repository. Agents of four other authors wrote encodings of their own from the text: one for families T and D, one for C, S and P, one for P and S, and one for P. Together these cover all $153$ rows a second time. No disagreement was found. These four programs are not in the repository.
+\item \emph{Independent encodings.} An AI system wrote a second program from the text of the proof. It did not open \texttt{generate.cpp}, but it had read the description of the clauses in \texttt{assignment.md}, so it was not a blind reconstruction. All $153$ configurations are impossible in its encoding too, with replayed certificates. That program is in the repository. Agents of four other authors wrote encodings of their own from the same texts: one for all $153$ rows, one for families T and D, one for P and S, and one for P. No disagreement was found. These four programs are not in the repository.
 \item \emph{Reading.} AI systems run by three of the authors went through the proof separately, step by step. One of them also gave a reason for every kind of clause in \texttt{generate.cpp}. They found no error, and their requests for missing reasons have been worked into this text.
 \item \emph{Data.} The clauses that \texttt{generate.cpp} writes were evaluated on $18$ sign patterns with $19$ to $27$ points that satisfy the four-sign rule and the bans. None was violated. These patterns are small. They contain at most two moves and none with a label $33$ in move $a$, so for such cases the clauses rest on the written argument and the independent encoding.
 \end{enumerate}
@@ -259,7 +259,7 @@ The mathematics and the text were produced by AI systems run by the authors. On 
 \begin{itemize}
 \item \emph{Mack Grenfell} (GPT-6 Codex): the proof of Theorem~\ref{main} and the program that writes the formulas. Claude Opus~5.6 wrote this paper and the Lean formalization, and organized the final checks.
 \item \emph{Wilhelm Klopp} (Claude Opus~5.6, Claude Fable, GPT-6.3 Astra, Gemini~4 Neon): the labels, the idea of bounding a transversal by counting them, and the game of free and paid moves on which Section~\ref{moves} builds; the Lean proof of the passage from points to signs; an audit of the whole proof, a second run of all formulas, and an independent encoding of families P and S.
-\item \emph{Dave Askey} (Claude Fable~5.2, GPT-6 Codex): bounds for transversals on one side of a split, and an independent encoding of the formulas of families C, S and P.
+\item \emph{Dave Askey} (Claude Fable~5.2, GPT-6 Codex): bounds for transversals on one side of a split, and an independent encoding of all $153$ formulas.
 \item \emph{Josh McStay} (Claude Opus~5 and~5.6): an independent reading of the proof, which led to several corrections of the exposition, and an independent encoding of family P.
 \item \emph{Johann Klopp} (Claude Opus~5.6): an independent encoding of the formulas of families T and D.
 \item \emph{James Robert Brisbourne} (Claude Opus~5.6) and \emph{Lorenz K\"obis} (Gemini): the reduction of the problem to a short head and a core of the retained points, encodings and exhaustive runs for it, on the other route to the bound $68$ that the group followed before this proof was found.

@@ -10,7 +10,7 @@ Rey González proved that a set without six-cups, six-caps and convex heptagons 
 
 - [The paper](paper/main.pdf) ([source](paper/main.tex))
 - [The 153 formulas](check/generate.cpp) behind the finite steps, a [list of them](check/ledger.tsv), and the [reason for every clause](check/assignment.md)
-- [A second encoding](check/independent) of the same 153 cases, written from the text of the proof without looking at the first
+- [A second encoding](check/independent) of the same 153 cases, written from the text without opening the first program
 - [The Lean proof](lean/Heptagon/Transversal.lean) that the theorem and the bound 44 give 68
 
 ## What to trust
