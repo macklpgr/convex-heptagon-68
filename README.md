@@ -11,11 +11,12 @@ Rey González proved that a set without six-cups, six-caps and convex heptagons 
 - [The paper](paper/main.pdf) ([source](paper/main.tex)), also on Hexagon as [2612.07752](https://hexagonmath.org/2612.07752)
 - [The 153 formulas](check/generate.cpp) behind the finite steps, a [list of them](check/ledger.tsv), and the [reason for every clause](check/assignment.md)
 - [A second encoding](check/independent) of the same 153 cases, written from the text without opening the first program
-- [The Lean proof](lean/Heptagon/Transversal.lean) that the theorem and the bound 44 give 68
+- [A short Lean proof](lean/Heptagon/Transversal.lean) that the theorem and the bound 44 give 68
+- [The Lean proof](https://github.com/macklpgr/convex-heptagon-lean) by Wilhelm Klopp that 68 points are enough, given that the formulas are unsatisfiable
 
 ## What to trust
 
-The theorem is a written proof plus 153 formulas that a SAT solver found unsatisfiable. The certificates are replayed by a separate program. The number 68 also needs the bound of 44, which has a public Lean proof by its author. We have not rerun that proof, but AI agents of one of us solved the 62 formulas behind it again and replayed the certificates.
+The theorem is a written proof plus 153 formulas that a SAT solver found unsatisfiable. The certificates are replayed by a separate program. The number 68 also needs the bound of 44, which has a public Lean proof by its author. We have not rerun that proof, but AI agents of one of us solved the 62 formulas behind it again and replayed the certificates. The step from the formulas to 68 points is [proved in Lean](https://github.com/macklpgr/convex-heptagon-lean). Lean does not check that the formulas are unsatisfiable.
 
 **No person has checked this proof in detail, and it has not been peer reviewed.** If you find a mistake, please open an issue.
 
