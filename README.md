@@ -1,6 +1,6 @@
 # 68 points force a convex heptagon
 
-Put 68 points in the plane, no three on a line. Seven of them are the vertices of a convex heptagon. The best bound before was 69, by [Carlos Rey González](https://github.com/3A-MES/convex-heptagon-69). The conjectured answer is 33.
+Put 68 points in the plane, no three on a line. Seven of them are the vertices of a convex heptagon. The best earlier bound we know of was 69, by [Carlos Rey González](https://github.com/3A-MES/convex-heptagon-69). The conjectured answer is 33.
 
 What we prove is this. Order the points from left to right. A *six-cup* is six points on the graph of a convex function, a *six-cap* six points on the graph of a concave one.
 
@@ -15,7 +15,7 @@ Rey González proved that a set without six-cups, six-caps and convex heptagons 
 
 ## What to trust
 
-The theorem is a written proof plus 153 formulas that a SAT solver found unsatisfiable. The certificates are replayed by a separate program. The number 68 also needs the bound of 44, which has a public Lean proof by its author that we have not rerun.
+The theorem is a written proof plus 153 formulas that a SAT solver found unsatisfiable. The certificates are replayed by a separate program. The number 68 also needs the bound of 44, which has a public Lean proof by its author. We have not rerun that proof, but AI agents of one of us solved the 62 formulas behind it again and replayed the certificates.
 
 **No person has checked this proof in detail, and it has not been peer reviewed.** If you find a mistake, please open an issue.
 

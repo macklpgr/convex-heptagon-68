@@ -57,9 +57,9 @@ Let $P$ be a set of points, no three on a line, without a convex heptagon. Put a
 \end{proof}
 
 \subsection*{What the results rest on}
-Theorem~\ref{main} rests on the arguments in this paper and on $153$ unsatisfiable formulas. Solving all of them and replaying the certificates, about $33$ million steps, took twelve minutes on a laptop (Section~\ref{computation}). Corollary~\ref{sixtyeight} also needs Theorem~\ref{fortyfour}. Its author compiled the Lean proof on two machines, with $61$ of its formulas and one of Uyar evaluated natively. We have not repeated that computation. Like the present paper, it has been checked by programs and by AI systems and not by a human expert.
+Theorem~\ref{main} rests on the arguments in this paper and on $153$ unsatisfiable formulas. Solving all of them and replaying the certificates, about $33$ million steps, took twelve minutes on a laptop (Section~\ref{computation}). Corollary~\ref{sixtyeight} also needs Theorem~\ref{fortyfour}. Its author compiled the Lean proof on two machines, with $61$ of its formulas and one of Uyar evaluated natively. The $62$ formulas behind it have been solved and replayed again, independently of their author, by AI agents of one of the authors. We have not verified the rest of its proof. Like the present paper, it has been checked by programs and by AI systems and not by a human expert.
 
-The strategy of removing points until no six-cup is left, and then using a bound for sets without six-cups and six-caps, is that of \cite{U,RG}, where a scan from right to left removes at most $23$ points. We replace the scan by a choice of points that depends on the whole family.
+The strategy of removing points until no six-cup is left, and then using a bound for sets without six-cups and six-caps, is that of \cite{U,RG}, where a scan from right to left removes at most $23$ points in \cite{RG}. We replace the scan by a choice of points that depends on the whole family.
 
 \section{Basic facts}\label{basic}
 
@@ -122,7 +122,7 @@ Suppose that $[x,q,y]$ is negative. Let $w$ be the point before $x$ on a cup wit
 
 By nonextension at $q$ and at $y$ we have $D(q,y),W(q,y)\ge2$. With $[x,q,y]$ positive this gives $A(y)\ge2$, and the reflected statement holds at $q$. Hence $L(x)$ and $R(p)$ are among $22,32,33$. Also $D(x,q)\ge3$, because $I(x,q)\le2$ and a cap that realizes $A(x)$ continues to $q$. By reflection $W(y,p)\ge3$.
 
-If neither $L(x)$ nor $R(p)$ is $33$, delete $x$. No label disappears, or else the move is even cheaper, and the charge is at most $1$. If $L(x)=33$ or $R(p)=33$, delete both $x$ and $p$. Suppose that $L(x)=33$. Every later live start $t$ satisfies $I(x,t)\ge3$, since otherwise $D(x,t)\ge4$. The proof of Lemma~\ref{movea} with $t$ in place of $y$ gives $q<t$ for every live end $q<p$ with $R(q)=R(p)$. So a cup ending at such a $q$ starts at $x$, and after the deletion of $x$ and $p$ the end label $R(p)$ is gone. The case $R(p)=33$ is the reflection. In both cases the charge is at most $1$, also if the family becomes empty. If both labels are $33$ and some cups survive, then both labels are gone and the charge is at most $0$.
+If neither $L(x)$ nor $R(p)$ is $33$, delete $x$. No label disappears, or else the move is even cheaper, and the charge is at most $1$. If $L(x)=33$ or $R(p)=33$, delete both $x$ and $p$. Suppose that $L(x)=33$. Every later live start $t$ satisfies $I(x,t)\ge3$, since otherwise $D(x,t)\ge4$, which is impossible at a start. The proof of Lemma~\ref{movea} with $t$ in place of $y$ gives $q<t$ for every live end $q<p$ with $R(q)=R(p)$. So a cup ending at such a $q$ starts at $x$, and after the deletion of $x$ and $p$ the end label $R(p)$ is gone. The case $R(p)=33$ is the reflection. In both cases the charge is at most $1$, also if the family becomes empty. If both labels are $33$ and some cups survive, then both labels are gone and the charge is at most $0$.
 
 \subsection*{Moves $b$ and $c$}
 Suppose that some live cups start after $H$ and none ends before it. Put $q=H$. As $H$ is live and there are live points to its left, some live cup runs from a point $x$ to $q$. Delete $H$. This is move~$b$, and its charge is at most $1$. If the charge is $1$, then no label disappears, and there are a surviving start $y$ and a surviving end $p$ with $L(y)=L(x)$ and $R(p)=R(q)$, in either order or equal. The last edge into $q$ and the first edge from $y$ form a cap by nonextension, so both first digits are at least $2$. The second digits are positive, and the common labels are among $21,22,31,32,33$. All later live points come after $q$. Move $c$ is the reflection, with $y=H$ and a cup from $y$ to $p$.
@@ -219,7 +219,7 @@ one $b$ & $k+l\ge5$ & 10 of family D\\
 \caption{The sizes in the last case. With Proposition~\ref{four} there are $6$ rows of family T and $20$ of family D.}\label{sizes}
 \end{table}
 
-Some rows of family D use an induction on $k+l$. Suppose that a selection with at most $k+l+m-2$ labels exists, and drop one path from a side that has at least two. By the row for the smaller size, the smaller selection has at least $k+l+m-2$ labels. So the bound is attained, and no label of a path that can be dropped disappears with it. This is added to the formula. The smaller rows used here do not need the additional cup through $H$.
+The rows $(4,3)$ and $(4,4)$ without earlier moves and, after one $b$, those with $k+l=3$ and with $k+l\ge5$ use an induction on $k+l$. The three rows with $k+l=4$ after one $b$ do not. Suppose that a selection with at most $k+l+m-2$ labels exists, and drop one path from a side that has at least two. By the row for the smaller size, the smaller selection has at least $k+l+m-2$ labels. So the bound is attained, and no label of a path that can be dropped disappears with it. This is added to the formula. The smaller rows used here do not need the additional cup through $H$.
 
 This proves \eqref{goal}. The family has a transversal of at most $N-1+3=N+2\le22$ points, and Theorem~\ref{main} follows.\qed
 
@@ -233,7 +233,7 @@ The clauses express the facts of Sections~\ref{basic}--\ref{count}: the four sig
 Suppose that live six-cups strictly to the right of $H$ have at least four different second points. Then no live four-cup $Y,a,b,c$ strictly to the left of $H$ satisfies $D(a,b)\ge3$ and $D(b,c)\ge2$.
 \end{lemma}
 \begin{proof}
-For a second point $A$ let $p_A$ be a start with first edge $p_AA$. Then $Y,H,p_A,A$ and $c,H,p_A,A$ are caps by nonextension. Let $X,x_1,\dots,x_4$ be a five-cup of live points on the right. No six-cup crosses $H$, since its two endpoints and $H$ would have a negative sign, against the chord condition. So $b,X,x_1,\dots,x_4$ is not a cup and $[b,X,x_1]$ is negative. It follows that $[a,b,X]$ is positive, since otherwise a four-cap ending in $ab$ continues to $X$ and $x_1$.
+For a second point $A$ let $p_A$ be a start with first edge $p_AA$. Then $Y,H,p_A,A$ and $c,H,p_A,A$ are caps by nonextension and because $H$ is a corner. Let $X,x_1,\dots,x_4$ be a five-cup of live points on the right. No six-cup crosses $H$, since its two endpoints and $H$ would have a negative sign, against the chord condition. So $b,X,x_1,\dots,x_4$ is not a cup and $[b,X,x_1]$ is negative. It follows that $[a,b,X]$ is positive, since otherwise a four-cap ending in $ab$ continues to $X$ and $x_1$.
 
 No second point $A$ starts a six-cup of live points on the right. Otherwise let $X$ be its next point. Then $[p_A,A,X]$ is negative, and the five-cap $Y,H,p_A,A,X$ has the endpoints of the four-cup $Y,a,b,X$.
 
@@ -261,7 +261,7 @@ The mathematics and the text were produced by AI systems run by the authors. On 
 \item \emph{Wilhelm Klopp} (Claude Opus~5.6, Claude Fable, GPT-6.3 Astra, Gemini~4 Neon): the labels, the idea of bounding a transversal by counting them, and the game of free and paid moves on which Section~\ref{moves} builds; the Lean proof of the passage from points to signs; an audit of the whole proof, a second run of all formulas, and an independent encoding of families P and S.
 \item \emph{Dave Askey} (Claude Fable~5.2, GPT-6 Codex): bounds for transversals on one side of a split, and an independent encoding of all $153$ formulas.
 \item \emph{Josh McStay} (Claude Opus~5 and~5.6): an independent reading of the proof, which led to several corrections of the exposition, and an independent encoding of family P.
-\item \emph{Johann Klopp} (Claude Opus~5.6): an independent encoding of the formulas of families T and D.
+\item \emph{Johann Klopp} (Claude Opus~5.6): an independent encoding of the formulas of families T and D, and a part of the reduction and exhaustive runs on the other route described next.
 \item \emph{James Robert Brisbourne} (Claude Opus~5.6) and \emph{Lorenz K\"obis} (Gemini): the reduction of the problem to a short head and a core of the retained points, encodings and exhaustive runs for it, on the other route to the bound $68$ that the group followed before this proof was found.
 \item \emph{Lukas Koebis} (GPT-6 Codex): partial results on the case of a split and a counterexample to an earlier shortcut.
 \end{itemize}
