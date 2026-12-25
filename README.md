@@ -8,7 +8,7 @@ What we prove is this. Order the points from left to right. A *six-cup* is six p
 
 Rey González proved that a set without six-cups, six-caps and convex heptagons has at most 44 points. A suitable projection turns a set of 68 points without a convex heptagon into 67 points without a six-cap. Remove 22 points and at least 45 are left, which is one too many.
 
-- [The paper](paper/main.pdf) ([source](paper/main.tex))
+- [The paper](paper/main.pdf) ([source](paper/main.tex)), also on Hexagon as [2612.07752](https://hexagonmath.org/2612.07752)
 - [The 153 formulas](check/generate.cpp) behind the finite steps, a [list of them](check/ledger.tsv), and the [reason for every clause](check/assignment.md)
 - [A second encoding](check/independent) of the same 153 cases, written from the text without opening the first program
 - [The Lean proof](lean/Heptagon/Transversal.lean) that the theorem and the bound 44 give 68

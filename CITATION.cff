@@ -25,7 +25,7 @@ authors:
   - family-names: Koebis
     given-names: Lukas
     orcid: https://orcid.org/0009-0000-9621-2769
-version: 1.0.0
+version: 1.0.2
 date-released: 2026-12-25
 license: MIT
 repository-code: https://github.com/macklpgr/convex-heptagon-68
